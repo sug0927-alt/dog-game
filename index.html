@@ -150,6 +150,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--asset);outline-offs
 .rscore{text-align:center;font-family:var(--display);font-size:76px;line-height:1.05}
 .newbest{display:block;width:max-content;margin:8px auto 0;background:var(--rev);color:#fff;padding:5px 14px;border-radius:999px;font-size:14px;box-shadow:0 3px 0 var(--revD);visibility:hidden}
 .newbest.on{visibility:visible}
+.rbest{text-align:center;font-size:12px;color:var(--sub);margin:2px 0 4px}
+.rbest b{font-family:var(--display);font-weight:400;font-size:16px;color:var(--ink);margin:0 2px}
 /* ニックネーム */
 .nick{margin:0 0 16px}
 .nick label{display:block;font-size:13px;margin-bottom:6px}
@@ -344,7 +346,6 @@ body.fever .bot.sm svg{animation:feverbot .4s ease-in-out infinite alternate}
       <h2>過去のスコアランキング</h2>
       <div class="tabs" role="tablist">
         <button role="tab" data-rank="sort" aria-selected="true">犬種ジャッジ</button>
-        <button role="tab" data-rank="lr" aria-selected="false">左右ジャッジ</button>
       </div>
       <div id="rankList"></div>
     </div>
@@ -389,6 +390,7 @@ body.fever .bot.sm svg{animation:feverbot .4s ease-in-out infinite alternate}
       <span class="bot lg" id="botRes" data-face="happy"></span>
       <div class="rhead" id="rname"></div>
       <div class="rscore" id="rscore">0</div>
+      <div class="rbest">ベスト<b id="rbest">0</b>点</div>
       <div class="rtitle" id="rtitle"></div>
       <div class="rnext" id="rnext"></div>
       <span class="newbest" id="newbest">ベストスコア更新</span>
@@ -1153,6 +1155,7 @@ function finish(){
   if(total>0) sendScore();
   $("rname").textContent=M.title+" の結果";
   $("newbest").classList.toggle("on",isNew);
+  $("rbest").textContent=Math.max(best,score);
   $("rcorrect").textContent=correct+"/"+total;
   $("rrate").textContent=(total?Math.round(correct/total*100):0)+"%";
   $("rmax").textContent=maxCombo;
